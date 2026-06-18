@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Usuarios - Astroluz</title>
+      <!-- CSS de Bootstrap Oficial y Completo -->
+    <link href="https://jsdelivr.net" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    
+    <!-- Tu archivo personalizado de estilos -->
+    <link href="./estilo.css" rel="stylesheet">
+<body class="bg-light p-4">
+    <div class="container bg-white p-4 rounded shadow" style="max-width: 800px;">
+        <h2 class="text-center mb-4">Control de Usuarios</h2>
+        
+        <!-- Formulario para Registrar y Editar -->
+        <form id="formUsuario" class="row g-3 mb-5">
+            <input type="hidden" id="idUsuario"> <!-- ID oculto para saber si editamos -->
+            <div class="col-md-6">
+                <label class="form-label">Nombre Completo</label>
+                <input type="text" id="nombre" class="form-control" required>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Fecha de Nacimiento</label>
+                <input type="date" id="fechaN" class="form-control" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">País</label>
+                <input type="text" id="pais" class="form-control" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Departamento</label>
+                <input type="text" id="departamento" class="form-control" required>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Ciudad</label>
+                <input type="text" id="ciudad" class="form-control" required>
+            </div>
+            <div class="col-12 text-end">
+                <button type="button" id="btnCancelar" class="btn btn-secondary d-none">Cancelar</button>
+                <button type="submit" id="btnGuardar" class="btn btn-primary">Guardar Usuario</button>
+            </div>
+        </form>
+
+        <!-- Tabla dinámica para mostrar los datos (GET, DELETE) -->
+        <h4>Lista de Usuarios Registrados</h4>
+        <div class="table-responsive">
+            <table class="table table-striped table-hover mt-3">
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Ubicación</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaUsuarios">
+                    <!-- JavaScript inyectará las filas aquí de forma automática -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Conectamos la lógica interactiva del Frontend -->
+    <script src="app2.js"></script>
+</body>
+</html>
